@@ -183,26 +183,28 @@ const EventDetails = () => {
       <div className="max-w-6xl mx-auto px-4 pt-24">
         <button
           onClick={() => navigate("/events")}
-          className="flex items-center gap-2 text-gray-400 mb-6"
+          className="flex items-center gap-2 text-gray-400 hover:text-purple-400 transition-colors duration-300 mb-6 group"
         >
-          <ArrowLeft /> Back
+          <ArrowLeft className="group-hover:-translate-x-1 transition-transform duration-300" /> <span className="font-semibold">Back to Events</span>
         </button>
 
-        <h1 className="text-4xl font-bold mb-4">{event.title}</h1>
-        <p className="text-gray-300 mb-6">{event.description}</p>
+        <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent animate-slideInLeft">{event.title}</h1>
+        <p className="text-gray-300 text-lg mb-8 max-w-4xl leading-relaxed animate-slideInLeft" style={{animationDelay: '200ms'}}>{event.description}</p>
 
         {/* Tabs */}
-        <div className="flex gap-4 mb-6">
+        <div className="flex flex-wrap gap-3 mb-8">
           {["overview", "schedule", "venue", "rules", "coordinators", "feedback"].map(
             (tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-4 py-2 rounded ${
-                  activeTab === tab ? "bg-indigo-600" : "bg-gray-800"
+                className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 active:scale-95 ${
+                  activeTab === tab 
+                    ? "bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg shadow-purple-500/50" 
+                    : "bg-gray-800 text-gray-300 hover:bg-gray-700 border border-gray-700"
                 }`}
               >
-                {tab.toUpperCase()}
+                {tab.charAt(0).toUpperCase() + tab.slice(1)}
               </button>
             )
           )}
@@ -234,20 +236,32 @@ const EventDetails = () => {
         )}
 
         {/* Register */}
-        <button
-          onClick={handleRegister}
-          disabled={isUserRegistered || registering}
-          className="mt-8 px-6 py-3 bg-indigo-600 rounded-lg"
-        >
-          {isUserRegistered ? "Already Registered" : "Register"}
-        </button>
+        <div className="flex flex-wrap gap-4 mt-10">
+          <button
+            onClick={handleRegister}
+            disabled={isUserRegistered || registering}
+            className={`px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 transform hover:scale-105 active:scale-95 flex items-center gap-2 shadow-xl ${
+              isUserRegistered 
+                ? "bg-gray-700 text-gray-400 cursor-not-allowed" 
+                : "bg-gradient-to-r from-green-500 to-emerald-600 text-white hover:from-green-600 hover:to-emerald-700 shadow-green-500/50"
+            }`}
+          >
+            {registering ? (
+              <><Loader2 className="animate-spin" /> Registering...</>
+            ) : isUserRegistered ? (
+              <><CheckCircle /> Already Registered</>
+            ) : (
+              <><Users /> Register Now</>
+            )}
+          </button>
 
-        <button
-          onClick={() => setShowShareModal(true)}
-          className="ml-4 px-6 py-3 bg-blue-600 rounded-lg"
-        >
-          <Share2 className="inline mr-2" /> Share
-        </button>
+          <button
+            onClick={() => setShowShareModal(true)}
+            className="px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-xl font-bold text-lg hover:from-purple-700 hover:to-blue-700 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl shadow-purple-500/50 flex items-center gap-2"
+          >
+            <Share2 /> Share Event
+          </button>
+        </div>
 
         {showShareModal && (
           <ShareModal

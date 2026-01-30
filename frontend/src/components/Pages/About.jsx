@@ -40,24 +40,24 @@ const About = () => {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative min-h-[100vh] flex flex-col items-center justify-center text-center px-4 pt-24 pb-12" style={themeStyles.section}>
-        <h1 className="text-4xl md:text-6xl font-extrabold mb-4 leading-tight text-center" style={{ color: theme === 'dark' ? '#fff' : '#1e293b' }}>
+      <section className="relative min-h-[100vh] flex flex-col items-center justify-center text-center px-4 pt-24 pb-12 animate-fadeIn" style={themeStyles.section}>
+        <h1 className="text-5xl md:text-7xl font-extrabold mb-6 leading-tight animate-slideInUp">
           Revolutionizing Campus Engagement <br />with
-          <span className={theme === 'dark' ? 'text-indigo-300' : 'text-indigo-700'}> EventAce</span>
+          <span className="bg-gradient-to-r from-purple-500 to-blue-500 bg-clip-text text-transparent"> EventAce</span>
         </h1>
-        <p className="text-base md:text-lg mb-8 max-w-2xl" style={themeStyles.textSecondary}>
+        <p className="text-lg md:text-xl mb-10 max-w-3xl animate-slideInUp" style={{...themeStyles.textSecondary, animationDelay: '200ms'}}>
           EventAce is the premier platform for streamlined event and club management, connecting students with diverse opportunities and empowering organizations.
         </p>
-        <div className="flex gap-4 flex-wrap justify-center">
-          <Link to="/events" className={theme === 'dark' ? 'bg-white text-indigo-700 font-semibold rounded-full px-6 py-3 hover:bg-indigo-700 hover:text-white transition-all duration-300 shadow hover:scale-105' : 'bg-indigo-700 text-white font-semibold rounded-full px-6 py-3 hover:bg-white hover:text-indigo-700 transition-all duration-300 shadow hover:scale-105'}>Explore Events</Link>
-          <Link to="/clubs" className={theme === 'dark' ? 'border border-white text-white font-semibold rounded-full px-6 py-3 hover:bg-white hover:text-indigo-700 transition-all duration-300 shadow hover:scale-105' : 'border border-indigo-700 text-indigo-700 font-semibold rounded-full px-6 py-3 hover:bg-indigo-700 hover:text-white transition-all duration-300 shadow hover:scale-105'}>Discover Clubs</Link>
+        <div className="flex gap-6 flex-wrap justify-center animate-slideInUp" style={{animationDelay: '400ms'}}>
+          <Link to="/events" className="bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold rounded-xl px-8 py-4 hover:from-purple-700 hover:to-blue-700 transition-all duration-300 shadow-xl shadow-purple-500/50 hover:shadow-2xl hover:scale-105 active:scale-95 transform">Explore Events</Link>
+          <Link to="/clubs" className="bg-white border-2 border-purple-500 text-purple-600 font-bold rounded-xl px-8 py-4 hover:bg-gradient-to-r hover:from-purple-600 hover:to-blue-600 hover:text-white hover:border-transparent transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transform">Discover Clubs</Link>
         </div>
       </section>
 
       {/* Benefits Section */}
       <section className="w-full py-20 flex flex-col items-center" style={themeStyles.section}>
         <h2 className="text-4xl md:text-6xl font-bold mb-12 text-center" style={{ color: theme === 'dark' ? '#fff' : '#1e293b' }}>Why Join EventAce?</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 justify-items-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 justify-items-center max-w-6xl px-4">
           {[
             { icon: '🤝', title: 'Expanded Network', desc: 'Connect with peers, faculty, and industry professionals.' },
             { icon: '🚀', title: 'Skill Enhancement', desc: 'Develop critical soft and hard skills through experiences.' },
@@ -66,10 +66,10 @@ const About = () => {
             { icon: '🏘️', title: 'Community Belonging', desc: 'Find your niche and build lasting friendships.' },
             { icon: '🏆', title: 'Showcase Achievements', desc: 'Document your participation and build a robust portfolio.' },
           ].map((item, idx) => (
-            <div key={idx} className="rounded-xl p-6 w-56 hover:scale-105 transition" style={themeStyles.card}>
-              <div className="flex items-center justify-center w-14 h-14 rounded-full text-3xl mb-4" style={themeStyles.cardAccent}>{item.icon}</div>
-              <h3 className="font-bold text-base mb-1 text-center" style={{ color: theme === 'dark' ? '#fff' : '#1e293b' }}>{item.title}</h3>
-              <p className="text-xs text-center" style={themeStyles.textSecondary}>{item.desc}</p>
+            <div key={idx} className="rounded-2xl p-8 w-72 hover:scale-105 hover:-translate-y-2 transition-all duration-300 shadow-lg hover:shadow-2xl animate-scaleIn" style={{...themeStyles.card, animationDelay: `${idx * 100}ms`}}>
+              <div className="flex items-center justify-center w-16 h-16 rounded-2xl text-4xl mb-5 bg-gradient-to-br from-purple-400 to-blue-500 shadow-lg shadow-purple-500/30">{item.icon}</div>
+              <h3 className="font-bold text-lg mb-2 text-center bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">{item.title}</h3>
+              <p className="text-sm text-center leading-relaxed" style={themeStyles.textSecondary}>{item.desc}</p>
             </div>
           ))}
         </div>
@@ -78,7 +78,7 @@ const About = () => {
       {/* Features Section */}
       <section className="w-full py-20 px-4 flex flex-col items-center" style={themeStyles.section}>
         <h2 className="text-4xl md:text-6xl font-bold text-center mb-12" style={{ color: theme === 'dark' ? '#fff' : '#1e293b' }}>Core Features</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-7xl px-4">
           {[
             { title: 'Advanced QR Code Validation', desc: 'Rapid and secure attendee check-ins with dynamic QR codes.' },
             { title: 'Integrated Payments', desc: 'Seamless and secure event registration fee management.' },
@@ -87,9 +87,9 @@ const About = () => {
             { title: 'User Dashboards', desc: 'Intuitive dashboards to manage registrations and profiles.' },
             { title: 'Resource Hub', desc: 'Unified access to event documentation and schedules.' },
           ].map((feature, idx) => (
-            <div key={idx} className="p-6 rounded-xl shadow-lg hover:scale-105 transition text-center" style={themeStyles.card}>
-              <h3 className={theme === 'dark' ? 'font-bold text-xl mb-3 text-indigo-300' : 'font-bold text-xl mb-3 text-indigo-700'}>{feature.title}</h3>
-              <p className="text-base" style={themeStyles.textSecondary}>{feature.desc}</p>
+            <div key={idx} className="p-8 rounded-2xl shadow-xl hover:scale-105 hover:-translate-y-2 transition-all duration-300 text-center border border-gray-200/50 backdrop-blur-sm animate-scaleIn" style={{...themeStyles.card, animationDelay: `${idx * 100}ms`}}>
+              <h3 className="font-bold text-2xl mb-4 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">{feature.title}</h3>
+              <p className="text-base leading-relaxed" style={themeStyles.textSecondary}>{feature.desc}</p>
             </div>
           ))}
         </div>

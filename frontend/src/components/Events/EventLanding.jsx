@@ -635,16 +635,15 @@ const EventLanding = () => {
                             handleRegister(event._id)
                           }}
                           disabled={isUserRegistered(event) || registering[event._id]}
-                          className={`w-full py-3 rounded-lg font-semibold transition-all duration-300 text-sm ${isUserRegistered(event)
-                            ? isDarkMode
-                              ? "bg-green-900/30 border border-green-500/30 text-green-300 cursor-not-allowed"
-                              : "bg-green-100 border border-green-300 text-green-700 cursor-not-allowed"
-                            : registering[event._id]
+                          className={`w-full py-3.5 rounded-xl font-semibold transition-all duration-300 text-sm transform hover:scale-105 active:scale-95 ${
+                            isUserRegistered(event)
                               ? isDarkMode
-                                ? "bg-indigo-900/30 border border-indigo-500/30 text-indigo-300 cursor-not-allowed animate-pulse"
-                                : "bg-indigo-100 border border-indigo-300 text-indigo-700 cursor-not-allowed animate-pulse"
-                              : themeClasses.primaryButton + " shadow-lg hover:shadow-indigo-500/25"
-                            }`}
+                                ? "bg-green-900/30 border-2 border-green-500/50 text-green-300 cursor-not-allowed"
+                                : "bg-green-100 border-2 border-green-400 text-green-700 cursor-not-allowed"
+                              : registering[event._id]
+                                ? "bg-gradient-primary text-white cursor-not-allowed animate-pulse"
+                                : "bg-gradient-primary text-white shadow-lg hover:shadow-glow-purple"
+                          }`}
                         >
                           {isUserRegistered(event)
                             ? "✓ Registered"

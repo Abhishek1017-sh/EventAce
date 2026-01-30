@@ -186,18 +186,16 @@ const AllClubs = () => {
               + Add Club
             </Button>
           </div>
-          <div className="flex flex-wrap justify-center gap-2 mb-2">
+          <div className="flex flex-wrap justify-center gap-3 mb-2">
             {categories.map((category) => (
               <Button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`rounded-full px-4 py-2 text-sm font-semibold border-2 transition-all duration-200 ${selectedCategory === category
-                  ? isDarkMode
-                    ? 'bg-indigo-700 border-indigo-400 text-white shadow'
-                    : 'bg-indigo-200 border-indigo-400 text-indigo-900 shadow'
+                className={`rounded-full px-5 py-2.5 text-sm font-semibold border transition-all duration-300 transform hover:scale-105 active:scale-95 ${selectedCategory === category
+                  ? 'bg-gradient-to-r from-purple-600 to-blue-600 border-transparent text-white shadow-lg shadow-purple-500/50'
                   : isDarkMode
-                    ? 'bg-gray-900/60 border-gray-700 text-gray-300 hover:bg-gray-800 hover:text-white hover:border-indigo-400'
-                    : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-100 hover:text-indigo-700 hover:border-indigo-400'
+                    ? 'bg-gray-800/80 border-gray-700 text-gray-300 hover:bg-gray-700 hover:border-purple-500/50'
+                    : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-purple-400 shadow-sm'
                   }`}
               >
                 {category}
@@ -208,23 +206,14 @@ const AllClubs = () => {
         <div className="flex justify-end mb-4">
           <Button
             onClick={() => setShowOnlyFavorites((prev) => !prev)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-md font-semibold text-sm transition-all duration-200 ${showOnlyFavorites
-              ? isDarkMode
-                ? 'bg-pink-600 text-white'
-                : 'bg-pink-200 text-pink-900'
+            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 transform hover:scale-105 active:scale-95 ${showOnlyFavorites
+              ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-lg shadow-pink-500/50 hover:shadow-xl hover:shadow-pink-500/60'
               : isDarkMode
-                ? 'bg-gray-800 text-gray-300 hover:bg-gray-700'
-                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                ? 'bg-gray-800 text-gray-300 hover:bg-gray-700 border border-gray-700'
+                : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200 shadow-md'
               }`}
           >
-            <Heart className={`h-5 w-5 ${showOnlyFavorites
-              ? isDarkMode
-                ? 'fill-pink-500 text-pink-200'
-                : 'fill-pink-400 text-pink-700'
-              : isDarkMode
-                ? 'text-gray-400'
-                : 'text-gray-500'
-              }`} />
+            <Heart className={`h-5 w-5 transition-transform duration-300 ${showOnlyFavorites ? 'fill-white animate-pulse' : ''}`} />
             {showOnlyFavorites ? 'Show All Clubs' : 'Show Favorites'}
           </Button>
         </div>
@@ -239,11 +228,15 @@ const AllClubs = () => {
         <div className="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {filteredClubs.length > 0 ? (
             filteredClubs.map((club, idx) => (
-              <div key={club._id} className="relative group fade-in h-full">
-                <Card className={`flex flex-col justify-between h-full ${isDarkMode ? 'bg-gray-900/60' : 'bg-white'} backdrop-blur-lg shadow-xl rounded-md transition-all duration-300 hover:shadow-2xl hover:shadow-indigo-500/10 transform hover:-translate-y-2 cursor-pointer overflow-hidden p-6 min-h-[270px]'`}>
+              <div key={club._id} className="relative group animate-scaleIn h-full" style={{ animationDelay: `${idx * 100}ms` }}>
+                <Card className={`flex flex-col justify-between h-full ${isDarkMode ? 'bg-gradient-to-br from-gray-900/90 to-gray-800/80 border border-gray-700/50' : 'bg-white border border-gray-100'} backdrop-blur-lg shadow-lg rounded-2xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 cursor-pointer overflow-hidden p-6 min-h-[270px]'`}>
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <h2 className={isDarkMode ? 'text-2xl font-bold text-gray-100 group-hover:text-indigo-300 transition' : 'text-2xl font-bold text-gray-900 group-hover:text-indigo-700 transition'}>
+                      <h2 className={`text-2xl font-bold transition-all duration-300 ${
+                        isDarkMode 
+                          ? 'text-gray-100 group-hover:bg-gradient-to-r group-hover:from-purple-400 group-hover:to-blue-400 group-hover:bg-clip-text group-hover:text-transparent' 
+                          : 'text-gray-900 group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-blue-600 group-hover:bg-clip-text group-hover:text-transparent'
+                      }`}>
                         {club.name}
                       </h2>
                       {club.category && (
@@ -282,8 +275,8 @@ const AllClubs = () => {
                       to={`/clubs/${club._id}`}
                       className="block mt-2"
                     >
-                      <span className={isDarkMode ? 'text-indigo-400 font-medium group-hover:text-indigo-300 transition-colors' : 'text-indigo-700 font-medium group-hover:text-indigo-500 transition-colors'}>
-                        View Club →
+                      <span className="bg-gradient-to-r from-purple-500 to-blue-500 bg-clip-text text-transparent font-semibold hover:from-purple-400 hover:to-blue-400 transition-all duration-300 flex items-center gap-1">
+                        View Club <span className="text-lg">→</span>
                       </span>
                     </Link>
                   </div>

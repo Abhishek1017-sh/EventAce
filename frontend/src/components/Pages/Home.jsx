@@ -104,47 +104,54 @@ export default function LandingPage() {
 
       {/* Hero Section */}
       <section
-        className="relative min-h-screen flex flex-col md:flex-row items-center md:items-center justify-start text-left px-4 md:pl-20 py-12 md:py-0 transition-all duration-700 ease-in-out"
+        className="relative min-h-screen flex flex-col md:flex-row items-center md:items-center justify-start text-left px-4 md:pl-20 py-12 md:py-0 transition-all duration-700 ease-in-out overflow-hidden"
         style={themeStyles.heroSection}
       >
-        <div className="flex-1 flex flex-col justify-center items-start h-full md:min-h-screen">
+        {/* Animated Background Blobs */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-20 left-10 w-72 h-72 bg-purple-400/20 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-20 right-10 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+        </div>
+
+        <div className="flex-1 flex flex-col justify-center items-start h-full md:min-h-screen z-10">
           <h1
-            className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 pl-2 md:pl-4 text-center md:text-left w-full"
+            className="text-4xl sm:text-5xl md:text-7xl font-extrabold mb-6 pl-2 md:pl-4 text-center md:text-left w-full animate-fadeIn leading-tight"
             style={{ color: theme === "dark" ? "#ffffff" : "#111827" }}
           >
-            Gateway to Campus Opportunities
+            Gateway to Campus <span className="text-gradient-primary">Opportunities</span>
           </h1>
           <p
-            className="text-lg sm:text-xl md:text-2xl mb-8 max-w-xl pl-2 md:pl-4 text-center md:text-left w-full"
+            className="text-lg sm:text-xl md:text-2xl mb-8 max-w-xl pl-2 md:pl-4 text-center md:text-left w-full animate-slideInLeft"
             style={{ color: theme === "dark" ? "#d1d5db" : "#6b7280" }}
           >
             Discover, register, and attend university events, hackathons, and workshops to level up your campus journey.
           </p>
-          <div className="flex gap-4 flex-wrap justify-center md:justify-start w-full px-2 md:px-4">
+          <div className="flex gap-4 flex-wrap justify-center md:justify-start w-full px-2 md:px-4 animate-slideInLeft" style={{ animationDelay: '0.2s' }}>
             <Link
               to="/events"
-              className="font-semibold rounded-full px-6 py-3 transition-all duration-300 shadow hover:scale-105 flex-grow sm:flex-grow-0 text-center"
-              style={{
-                backgroundColor: theme === "dark" ? "#ffffff" : "#4f46e5",
-                color: theme === "dark" ? "#4f46e5" : "#ffffff",
-              }}
+              className="group relative overflow-hidden font-semibold rounded-full px-8 py-4 transition-all duration-300 shadow-lg hover:shadow-2xl flex-grow sm:flex-grow-0 text-center bg-gradient-primary text-white transform hover:scale-105 active:scale-95"
             >
-              Explore Events
+              <span className="relative z-10">Explore Events</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             </Link>
             <Link
               to="/features"
-              className="border font-semibold rounded-full px-6 py-3 transition-all duration-300 shadow hover:scale-105 flex-grow sm:flex-grow-0 text-center"
+              className="group relative overflow-hidden border-2 font-semibold rounded-full px-8 py-4 transition-all duration-300 shadow-lg hover:shadow-xl flex-grow sm:flex-grow-0 text-center transform hover:scale-105 active:scale-95"
               style={{
                 borderColor: theme === "dark" ? "#ffffff" : "#4f46e5",
                 color: theme === "dark" ? "#ffffff" : "#4f46e5",
                 backgroundColor: "transparent",
               }}
             >
-              Explore Features
+              <span className="relative z-10">Explore Features</span>
+              <div 
+                className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-300"
+                style={{ backgroundColor: theme === "dark" ? "#ffffff" : "#4f46e5" }}
+              ></div>
             </Link>
           </div>
         </div>
-        <div className="flex-1 flex justify-center items-center mt-8 md:mt-0 px-4 md:px-0">
+        <div className="flex-1 flex justify-center items-center mt-8 md:mt-0 px-4 md:px-0 animate-slideInRight z-10">
           <img
             src={backgroundhero || "/placeholder.svg"}
             alt="Hero"

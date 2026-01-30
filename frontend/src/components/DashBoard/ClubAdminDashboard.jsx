@@ -285,19 +285,19 @@ const ClubAdminDashboard = () => {
 
   const StatCard = ({ title, value, icon: Icon, color = "blue", loading = false, onClick }) => (
     <div
-      className={`bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-lg transition-all duration-200 ${onClick ? "cursor-pointer" : ""}`}
+      className={`bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-lg border border-gray-100 p-6 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 transform ${onClick ? "cursor-pointer" : ""}`}
       onClick={onClick}
     >
       <div className="flex items-center justify-between">
         <div className="flex-1">
-          <p className="text-sm font-medium text-gray-600 mb-1">{title}</p>
+          <p className="text-sm font-semibold text-gray-600 mb-2 uppercase tracking-wide">{title}</p>
           {loading ? (
-            <div className="w-16 h-8 bg-gray-200 rounded animate-pulse"></div>
+            <div className="w-20 h-10 bg-gradient-to-r from-gray-200 to-gray-300 rounded-lg animate-pulse"></div>
           ) : (
-            <p className="text-3xl font-bold text-gray-900">{value}</p>
+            <p className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">{value}</p>
           )}
         </div>
-        <div className={`p-4 rounded-xl bg-gradient-to-br from-${color}-400 to-${color}-600 shadow-lg`}>
+        <div className={`p-4 rounded-2xl bg-gradient-to-br from-${color}-400 to-${color}-600 shadow-xl shadow-${color}-500/50 transform transition-transform duration-300 hover:scale-110`}>
           <Icon className="w-8 h-8 text-white" />
         </div>
       </div>
@@ -465,34 +465,33 @@ const ClubAdminDashboard = () => {
         ) : (
           <div className="divide-y divide-gray-200">
             {joinRequests.map(request => (
-              <div key={request._id} className="p-6 hover:bg-gray-50 transition flex items-center justify-between">
+              <div key={request._id} className="p-6 hover:bg-gradient-to-r hover:from-purple-50/50 hover:to-blue-50/50 dark:hover:from-gray-800 dark:hover:to-gray-700 transition-all duration-300 flex items-center justify-between border-l-4 border-transparent hover:border-purple-500">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-xl">
+                  <div className="w-14 h-14 bg-gradient-to-br from-purple-400 to-blue-500 rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-purple-500/30 transform transition-transform duration-300 hover:scale-110">
                     {request.user?.username.charAt(0).toUpperCase()}
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">{request.user?.username}</h4>
-                    <p className="text-sm text-gray-500">Requesting to join <span className="font-medium text-gray-700">{request.club?.name}</span></p>
-                    <div className="flex gap-4 mt-1 text-xs text-gray-500">
-                      <span>{request.user?.department}</span>
-                      <span>•</span>
-                      <span>{request.user?.yearOfStudy}</span>
+                    <h4 className="font-bold text-gray-900 dark:text-gray-100 text-lg">{request.user?.username}</h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Requesting to join <span className="font-semibold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">{request.club?.name}</span></p>
+                    <div className="flex gap-4 mt-1.5 text-xs text-gray-500">
+                      <span className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded-full">{request.user?.department}</span>
+                      <span className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded-full">{request.user?.yearOfStudy}</span>
                     </div>
-                    {request.message && <p className="mt-2 text-sm italic text-gray-600">"{request.message}"</p>}
+                    {request.message && <p className="mt-2 text-sm italic text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 p-2 rounded-lg border-l-2 border-purple-400">"{request.message}"</p>}
                   </div>
                 </div>
                 <div className="flex gap-3">
                   <button
                     onClick={() => handleJoinRequest(request._id, 'accept')}
-                    className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition flex items-center gap-2"
+                    className="px-5 py-2.5 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl hover:from-green-600 hover:to-emerald-700 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg shadow-green-500/50 flex items-center gap-2 font-semibold"
                   >
-                    <CheckCircle className="w-4 h-4" /> Accept
+                    <CheckCircle className="w-5 h-5" /> Accept
                   </button>
                   <button
                     onClick={() => handleJoinRequest(request._id, 'reject')}
-                    className="px-4 py-2 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 transition flex items-center gap-2"
+                    className="px-5 py-2.5 bg-gradient-to-r from-red-500 to-rose-600 text-white rounded-xl hover:from-red-600 hover:to-rose-700 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg shadow-red-500/50 flex items-center gap-2 font-semibold"
                   >
-                    <X className="w-4 h-4" /> Reject
+                    <X className="w-5 h-5" /> Reject
                   </button>
                 </div>
               </div>
