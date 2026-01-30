@@ -43,6 +43,7 @@ const clubAdminRouter = require("./routers/clubAdmin")
 const attendanceRouter = require("./routers/attendance")
 const paymentRouter = require("./routers/payment")
 const notificationRouter = require("./routers/notification")
+const studentRouter = require("./routers/student")
 const globalErrorHandler = require("./utils/globalErrorHandler")
 
 app.use("/users", userRouter)
@@ -55,6 +56,7 @@ app.use("/club-admin", clubAdminRouter)
 app.use("/attendance", attendanceRouter)
 app.use("/api/notifications", notificationRouter)
 app.use("/api/payments", paymentRouter)
+app.use("/student", studentRouter)
 
 app.use(globalErrorHandler)
 

@@ -98,7 +98,7 @@ const Organizers = () => {
             Launch Bold Campus Experiences
           </h1>
           <p className="mt-5 text-xl text-gray-300 max-w-3xl mx-auto">
-            Plan, manage and supercharge your campus events with GLUBS — the ultimate platform for organizers.
+            Plan, manage and supercharge your campus events with EventAce — the ultimate platform for organizers.
           </p>
         </div>
 
@@ -121,7 +121,7 @@ const Organizers = () => {
         <div className="bg-[#1e1b3a] rounded-2xl shadow-inner p-10 mb-20">
           <h2 className="text-3xl font-bold text-center text-indigo-300 mb-6">Organize in 5 Easy Steps</h2>
           <ol className="list-decimal text-gray-300 pl-6 space-y-3 max-w-3xl mx-auto text-lg">
-            <li>Sign up as a verified organizer on GLUBS.</li>
+            <li>Sign up as a verified organizer on EventAce.</li>
             <li>Create events with schedules, banners, and limits.</li>
             <li>Launch & promote using QR and shareable links.</li>
             <li>Track participants, attendance, and feedback live.</li>

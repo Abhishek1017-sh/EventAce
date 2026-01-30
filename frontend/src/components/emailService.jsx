@@ -51,7 +51,7 @@ export const emailService = {
           </div>
           
           <div style="font-size: 14px; color: #6b7280; text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e0e0e0;">
-            <p>This is an automated message from Glubs Event Management System.</p>
+            <p>This is an automated message from EventAce Event Management System.</p>
             <p>If you didn't expect this invitation, you can safely ignore this email.</p>
           </div>
         </div>
@@ -129,7 +129,7 @@ export const emailService = {
           </div>
           
           <div style="font-size: 14px; color: #6b7280; text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e0e0e0;">
-            <p>This is an automated message from Glubs Event Management System.</p>
+            <p>This is an automated message from EventAce Event Management System.</p>
           </div>
         </div>
       `

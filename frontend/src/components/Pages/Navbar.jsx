@@ -6,10 +6,11 @@ import axios from "axios"
 import img1 from "../images/Adobe Express - file (1).png"
 import { CgProfile } from "react-icons/cg"
 import { BiLogIn } from "react-icons/bi"
-import { QrCode, Bell, Moon, Sun, Menu, X, Plus } from "lucide-react"
+import { QrCode, Bell, Moon, Sun, Menu, X, Plus, UserCog } from "lucide-react"
 import { RiLogoutCircleLine } from "react-icons/ri"
 import { useTheme } from "../Context/ThemeContext"
 import { useNotifications } from "../../Context/NotificationContext"
+import RoleSelectionDialog from "../AuthCard/RoleSelectionDialog"
 
 // Uses DM Sans Thin for a modern, thin navbar font
 const Navbar = React.memo(function Navbar() {
@@ -17,6 +18,7 @@ const Navbar = React.memo(function Navbar() {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [user, setUser] = useState(null)
   const [scrolled, setScrolled] = useState(false)
+  const [showRoleDialog, setShowRoleDialog] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
   const { theme, toggleTheme } = useTheme()
@@ -59,7 +61,7 @@ const Navbar = React.memo(function Navbar() {
     const userData = localStorage.getItem("glubsUser")
     if (userData) {
       const role = JSON.parse(userData).role
-      if (role === "student") return "/profile"
+      if (role === "student") return "/student/dashboard"
       if (role === "admin") return "/admin/dash"
       if (role === "club-admin") return "/clubadmin"
     }
@@ -126,7 +128,7 @@ const Navbar = React.memo(function Navbar() {
               className={`font-bold text-2xl tracking-tight transition-all duration-300 ${theme === "dark" ? "text-white group-hover:text-cyan-400" : "text-gray-900 group-hover:text-cyan-600"
                 }`}
             >
-              GLUBS
+              EventAce
             </div>
           </Link>
         </div>
@@ -169,23 +171,18 @@ const Navbar = React.memo(function Navbar() {
           </div>
         </div>
 
-        {/* Desktop Actions - Keep Enhanced Right Side */}
-        <div className="hidden lg:flex items-center space-x-2 ml-auto">
+        {/* Desktop Actions - Compact Design */}
+        <div className="hidden lg:flex items-center gap-1.5 ml-auto">
           {/* Theme Toggle */}
           <button
             onClick={toggleTheme}
-            className={`p-3 rounded-2xl transition-all duration-300 group relative overflow-hidden ${theme === "dark"
-              ? "bg-gradient-to-r from-yellow-900/20 to-orange-900/20 hover:from-yellow-800/30 hover:to-orange-800/30 text-yellow-400 hover:text-yellow-300 border border-yellow-500/20 hover:border-yellow-400/40"
-              : "bg-gradient-to-r from-blue-100/50 to-purple-100/50 hover:from-blue-200/50 hover:to-purple-200/50 text-blue-600 hover:text-purple-600 border border-blue-200/50 hover:border-purple-300/50"
-              } hover:scale-110 hover:shadow-lg hover:shadow-yellow-500/20`}
+            className={`p-2 rounded-lg transition-all duration-300 ${theme === "dark"
+              ? "bg-yellow-900/20 hover:bg-yellow-800/30 text-yellow-400"
+              : "bg-blue-100/50 hover:bg-blue-200/50 text-blue-600"
+              }`}
             title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
-            {theme === "dark" ? (
-              <Sun className="w-5 h-5 transition-all duration-300 group-hover:rotate-180 group-hover:scale-110" />
-            ) : (
-              <Moon className="w-5 h-5 transition-all duration-300 group-hover:rotate-12 group-hover:scale-110" />
-            )}
-            <div className="absolute inset-0 bg-gradient-to-r from-yellow-500/0 via-yellow-500/20 to-yellow-500/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500" />
+            {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
           {isLoggedIn ? (
@@ -193,46 +190,55 @@ const Navbar = React.memo(function Navbar() {
               {/* Notifications */}
               <Link
                 to="/notifications"
-                className={`relative p-3 rounded-2xl transition-all duration-300 group overflow-hidden ${theme === "dark"
-                  ? "bg-gray-800/50 hover:bg-gray-700/50 text-gray-300 hover:text-cyan-400 border border-gray-700/50 hover:border-cyan-500/30"
-                  : "bg-gray-100/50 hover:bg-gray-200/50 text-gray-600 hover:text-cyan-600 border border-gray-200/50 hover:border-cyan-300/50"
-                  } hover:scale-110 hover:shadow-lg hover:shadow-cyan-500/20`}
+                className={`relative p-2 rounded-lg transition-all duration-300 ${theme === "dark"
+                  ? "bg-gray-800/50 hover:bg-gray-700/50 text-gray-300"
+                  : "bg-gray-100/50 hover:bg-gray-200/50 text-gray-600"
+                  }`}
                 title="Notifications"
               >
-                <Bell className="w-5 h-5 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" />
+                <Bell className="w-4 h-4" />
                 {unreadCount > 0 && (
-                  <span className="mt-2 mr-2 absolute -top-1 -right-1 bg-gradient-to-r from-red-500 via-pink-500 to-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center shadow-lg animate-bounce border-2 border-white dark:border-gray-900">
+                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center border border-white dark:border-gray-900">
                     {unreadCount > 9 ? "9+" : unreadCount}
                   </span>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-cyan-500/20 to-cyan-500/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500" />
               </Link>
 
               {/* Profile */}
               <Link
                 to={getProfileLink()}
-                className={`p-3 rounded-2xl transition-all duration-300 group relative overflow-hidden ${theme === "dark"
-                  ? "bg-gradient-to-r from-cyan-900/30 to-blue-900/30 hover:from-cyan-800/40 hover:to-blue-800/40 text-cyan-400 hover:text-cyan-300 border border-cyan-500/30 hover:border-cyan-400/50"
-                  : "bg-gradient-to-r from-cyan-100/50 to-blue-100/50 hover:from-cyan-200/50 hover:to-blue-200/50 text-cyan-600 hover:text-blue-600 border border-cyan-200/50 hover:border-blue-300/50"
-                  } hover:scale-110 hover:shadow-lg hover:shadow-cyan-500/20`}
+                className={`p-2 rounded-lg transition-all duration-300 ${theme === "dark"
+                  ? "bg-cyan-900/30 hover:bg-cyan-800/40 text-cyan-400"
+                  : "bg-cyan-100/50 hover:bg-cyan-200/50 text-cyan-600"
+                  }`}
                 title="Profile"
               >
-                <CgProfile className="w-5 h-5 transition-all duration-300 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-cyan-500/20 to-cyan-500/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500" />
+                <CgProfile className="w-4 h-4" />
               </Link>
 
-              {/* FeedBack/Create Event - Admin & Club Admin */}
+              {/* Change Role */}
+              <button
+                onClick={() => setShowRoleDialog(true)}
+                className={`hidden xl:block p-2 rounded-lg transition-all duration-300 ${theme === "dark"
+                  ? "bg-purple-900/30 hover:bg-purple-800/40 text-purple-400"
+                  : "bg-purple-100/50 hover:bg-purple-200/50 text-purple-600"
+                  }`}
+                title="Change Role"
+              >
+                <UserCog className="w-4 h-4" />
+              </button>
+
+              {/* Create Hackathon - Only for Admin & Club Admin */}
               {(user?.role === "admin" || user?.role === "club-admin") && (
                 <Link
                   to="/events/add"
-                  className={`p-3 rounded-2xl transition-all duration-300 group relative overflow-hidden ${theme === "dark"
-                    ? "bg-gradient-to-r from-cyan-900/30 to-blue-900/30 hover:from-cyan-800/40 hover:to-blue-800/40 text-cyan-400 hover:text-cyan-300 border border-cyan-500/30 hover:border-cyan-400/50"
-                    : "bg-gradient-to-r from-cyan-100/50 to-blue-100/50 hover:from-cyan-200/50 hover:to-blue-200/50 text-cyan-600 hover:text-blue-600 border border-cyan-200/50 hover:border-blue-300/50"
-                    } hover:scale-110 hover:shadow-lg hover:shadow-cyan-500/20`}
-                  title="Create Event"
+                  className={`p-2 rounded-lg transition-all duration-300 ${theme === "dark"
+                    ? "bg-green-900/30 hover:bg-green-800/40 text-green-400"
+                    : "bg-green-100/50 hover:bg-green-200/50 text-green-600"
+                    }`}
+                  title="Create Hackathon"
                 >
-                  <Plus className="w-5 h-5 transition-all duration-300 group-hover:scale-110 group-hover:rotate-90" />
-                  <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-cyan-500/20 to-cyan-500/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500" />
+                  <Plus className="w-4 h-4" />
                 </Link>
               )}
 
@@ -240,44 +246,41 @@ const Navbar = React.memo(function Navbar() {
               {user?.role === "club-admin" && (
                 <Link
                   to="/qr-scan"
-                  className={`p-3 rounded-2xl transition-all duration-300 group relative overflow-hidden ${theme === "dark"
-                    ? "bg-gray-800/50 hover:bg-gray-700/50 text-gray-300 hover:text-green-400 border border-gray-700/50 hover:border-green-500/30"
-                    : "bg-gray-100/50 hover:bg-gray-200/50 text-gray-600 hover:text-green-600 border border-gray-200/50 hover:border-green-300/50"
-                    } hover:scale-110 hover:shadow-lg hover:shadow-green-500/20`}
+                  className={`hidden xl:block p-2 rounded-lg transition-all duration-300 ${theme === "dark"
+                    ? "bg-gray-800/50 hover:bg-gray-700/50 text-gray-300"
+                    : "bg-gray-100/50 hover:bg-gray-200/50 text-gray-600"
+                    }`}
                   title="QR Scan"
                 >
-                  <QrCode className="w-5 h-5 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3" />
-                  <div className="absolute inset-0 bg-gradient-to-r from-green-500/0 via-green-500/20 to-green-500/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500" />
+                  <QrCode className="w-4 h-4" />
                 </Link>
               )}
 
               {/* Logout */}
               <button
                 onClick={handleLogout}
-                className={`p-3 rounded-2xl transition-all duration-300 group relative overflow-hidden ${theme === "dark"
-                  ? "bg-gradient-to-r from-red-900/30 to-pink-900/30 hover:from-red-800/40 hover:to-pink-800/40 text-red-400 hover:text-red-300 border border-red-500/30 hover:border-red-400/50"
-                  : "bg-gradient-to-r from-red-100/50 to-pink-100/50 hover:from-red-200/50 hover:to-pink-200/50 text-red-600 hover:text-red-700 border border-red-200/50 hover:border-red-300/50"
-                  } hover:scale-110 hover:shadow-lg hover:shadow-red-500/20`}
+                className={`p-2 rounded-lg transition-all duration-300 ${theme === "dark"
+                  ? "bg-red-900/30 hover:bg-red-800/40 text-red-400"
+                  : "bg-red-100/50 hover:bg-red-200/50 text-red-600"
+                  }`}
                 title="Logout"
               >
-                <RiLogoutCircleLine className="w-5 h-5 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" />
-                <div className="absolute inset-0 bg-gradient-to-r from-red-500/0 via-red-500/20 to-red-500/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500" />
+                <RiLogoutCircleLine className="w-4 h-4" />
               </button>
             </>
           ) : (
             <Link
               to="/auth"
-              className={`px-6 py-3 rounded-2xl font-semibold transition-all duration-300 group relative overflow-hidden ${theme === "dark"
-                ? "bg-gradient-to-r from-cyan-600 via-blue-600 to-purple-600 hover:from-cyan-500 hover:via-blue-500 hover:to-purple-500 text-white shadow-lg shadow-cyan-500/25 hover:shadow-xl hover:shadow-cyan-500/40"
-                : "bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 hover:from-cyan-600 hover:via-blue-600 hover:to-purple-600 text-white shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/40"
-                } hover:scale-105 border border-white/20`}
+              className={`px-4 py-2 rounded-lg font-semibold transition-all duration-300 ${theme === "dark"
+                ? "bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white"
+                : "bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white"
+                } border border-white/20`}
               title="Login"
             >
-              <span className="relative z-10 flex items-center gap-2">
-                <BiLogIn className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
+              <span className="flex items-center gap-1.5 text-sm">
+                <BiLogIn className="w-4 h-4" />
                 Login
               </span>
-              <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
             </Link>
           )}
         </div>
@@ -347,21 +350,32 @@ const Navbar = React.memo(function Navbar() {
                 </li>
                 <li>
                   <Link
-                    to="/profile"
+                    to={getProfileLink()}
                     onClick={() => setMenuOpen(false)}
                     className="flex items-center gap-2 text-gray-300 hover:text-white"
                   >
                     <CgProfile className="w-5 h-5" /> Profile
                   </Link>
                 </li>
+                <li>
+                  <button
+                    onClick={() => {
+                      setShowRoleDialog(true)
+                      setMenuOpen(false)
+                    }}
+                    className="flex items-center gap-2 text-gray-300 hover:text-white w-full text-left"
+                  >
+                    <UserCog className="w-5 h-5" /> Change Role
+                  </button>
+                </li>
                 {(user?.role === "admin" || user?.role === "club-admin") && (
                   <li>
                     <Link
                       to="/events/add"
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-2 text-gray-300 hover:text-white"
+                      className="flex items-center gap-2 text-green-400 hover:text-green-300 font-medium"
                     >
-                      <Plus className="w-5 h-5" /> Create Event
+                      <Plus className="w-5 h-5" /> Create Hackathon
                     </Link>
                   </li>
                 )}
@@ -402,6 +416,9 @@ const Navbar = React.memo(function Navbar() {
           </ul>
         </div>
       )}
+
+      {/* Role Selection Dialog */}
+      {showRoleDialog && <RoleSelectionDialog onClose={() => setShowRoleDialog(false)} />}
     </>
   )
 })

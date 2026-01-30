@@ -269,7 +269,7 @@ export default function LandingPage() {
           {[
             {
               img: rdjImg, // Updated to Robert Downey Jr.
-              text: '"GLUBS increased our event turnout by 300%! The QR system made attendance tracking so easy."',
+              text: '"EventAce increased our event turnout by 300%! The QR system made attendance tracking so easy."',
               name: "Robert Downey Jr.",
             },
             {

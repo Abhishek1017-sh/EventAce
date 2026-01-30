@@ -14,7 +14,7 @@ export const NotificationProvider = ({ children }) => {
 
     const fetchNotifications = useCallback(async () => {
         try {
-            const res = await axios.get(`${API_BASE_URL}/notifications`, { withCredentials: true })
+            const res = await axios.get(`${API_BASE_URL}/api/notifications`, { withCredentials: true })
             const notifs = res.data.data?.notifications || []
             setNotifications(notifs)
             setUnreadCount(notifs.filter((n) => !n.isRead).length)
@@ -83,7 +83,7 @@ export const NotificationProvider = ({ children }) => {
 
     const markAsRead = async (id) => {
         try {
-            await axios.put(`${API_BASE_URL}/notifications/${id}/read`, {}, { withCredentials: true })
+            await axios.put(`${API_BASE_URL}/api/notifications/${id}/read`, {}, { withCredentials: true })
             setNotifications((prev) =>
                 prev.map((n) => (n._id === id ? { ...n, isRead: true } : n))
             )
@@ -95,7 +95,7 @@ export const NotificationProvider = ({ children }) => {
 
     const markAllAsRead = async () => {
         try {
-            await axios.put(`${API_BASE_URL}/notifications/mark-all-read`, {}, { withCredentials: true })
+            await axios.put(`${API_BASE_URL}/api/notifications/mark-all-read`, {}, { withCredentials: true })
             setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })))
             setUnreadCount(0)
         } catch (err) {

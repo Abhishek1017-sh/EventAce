@@ -31,7 +31,14 @@ module.exports.createEvent = async (req, res) => {
   session.startTransaction();
 
   try {
-    const { title, description, details, eventType, date, venue, mode, visibility, categories, skillsToBeAssessed, website, festival, participationType, teamMin, teamMax, registrationStart, registrationEnd, registrationLimit, hideContact, prizePool, eligibility, rules, contactEmail, contactPhone, logo, club, registrationFee } = req.body;
+    const { 
+      title, description, details, eventType, date, venue, mode, visibility, 
+      categories, skillsToBeAssessed, website, festival, participationType, 
+      teamMin, teamMax, registrationStart, registrationEnd, registrationLimit, 
+      hideContact, prizePool, eligibility, rules, contactEmail, contactPhone, 
+      logo, club, registrationFee,
+      schedule, venueDetails, coordinators 
+    } = req.body;
 
     const clubDoc = await Club.findById(club).session(session);
     if (!clubDoc) {
@@ -56,8 +63,17 @@ module.exports.createEvent = async (req, res) => {
       });
     }
 
-    // Create the event
-    const event = new Event({ title, description, details, eventType, date, venue, mode, visibility, categories, skillsToBeAssessed, website, festival, participationType, teamMin: participationType === "Individual" ? null : teamMin, teamMax: participationType === "Individual" ? null : teamMax, registrationStart, registrationEnd, registrationLimit, hideContact, prizePool, eligibility, rules, contactEmail, contactPhone, logo, createdBy: req.user, club: club, registrationFee });
+    // Create the event with new fields
+    const event = new Event({ 
+      title, description, details, eventType, date, venue, mode, visibility, 
+      categories, skillsToBeAssessed, website, festival, participationType, 
+      teamMin: participationType === "Individual" ? null : teamMin, 
+      teamMax: participationType === "Individual" ? null : teamMax, 
+      registrationStart, registrationEnd, registrationLimit, hideContact, 
+      prizePool, eligibility, rules, contactEmail, contactPhone, logo, 
+      createdBy: req.user, club: club, registrationFee,
+      schedule, venueDetails, coordinators
+    });
 
     const savedEvent = await event.save({ session });
 
@@ -297,7 +313,7 @@ exports.registerUserToEvent = async (req, res) => {
             </p>
             
             <hr style="margin: 30px 0;" />
-            <p style="font-size: 0.9em; color: #888;">— The Glubs Team</p>
+            <p style="font-size: 0.9em; color: #888;">— The EventAce Team</p>
           </div>
         `,
       });
@@ -446,7 +462,7 @@ module.exports.registerTeamToEvent = async (req, res) => {
                   </p>
                   
                   <hr style="margin: 30px 0;" />
-                  <p style="font-size: 0.9em; color: #888;">— The Glubs Team</p>
+                  <p style="font-size: 0.9em; color: #888;">— The EventAce Team</p>
                 </div>
               `,
             });

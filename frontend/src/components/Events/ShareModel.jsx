@@ -17,20 +17,20 @@ import { toast } from "react-toastify";
 import { format } from "date-fns";
 
 const ShareModal = ({ event, onClose }) => {
-  const eventUrl = `https://glubs.com/events/${event._id}`;
+  const eventUrl = `https://eventace.com/events/${event._id}`;
 
   const formattedDate = event.date
     ? format(new Date(event.date), "dd MMM yyyy, h:mm a")
     : "Soon";
 
-  const fullMessage = `🚀 You're invited to *${event.title}* on Glubs!
+  const fullMessage = `🚀 You're invited to *${event.title}* on EventAce!
 
 📅 Date: ${formattedDate}
 📍 Mode: ${event.mode?.toUpperCase()}
 🏛️ Venue: ${event.venue || "To be announced"}
 
 🔗 Register or know more: ${eventUrl}
-#${event.festival || "GlubsEvent"} #CollegeEvents #Glubs`;
+#${event.festival || "EventAceEvent"} #CollegeEvents #EventAce`;
 
   const handleCopy = async () => {
     try {

@@ -283,7 +283,7 @@ const EventLanding = () => {
           key: import.meta.env.VITE_RAZORPAY_KEY_ID,
           amount: order.amount,
           currency: order.currency,
-          name: "Glubs Events",
+          name: "EventAce Events",
           description: `Registration for ${event.title}`,
           order_id: order.id,
           handler: async (response) => {
@@ -483,11 +483,11 @@ const EventLanding = () => {
                 <h1
                   className={`text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent`}
                 >
-                  Discover Events
+                  Hackathons & Events
                 </h1>
               </div>
               <p className={`text-lg ${themeClasses.textSecondary} max-w-2xl mx-auto mb-6`}>
-                Explore amazing opportunities and level up your skills through premium events.
+                Browse and enroll in exciting hackathons and events. Level up your skills!
               </p>
             </div>
             {/* Search */}
@@ -706,11 +706,11 @@ const EventLanding = () => {
                   <h1
                     className={`text-4xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent`}
                   >
-                    Discover Events
+                    Hackathons & Events
                   </h1>
                 </div>
                 <p className={`text-xl ${themeClasses.textSecondary} max-w-3xl mx-auto mb-8`}>
-                  Explore amazing opportunities and level up your skills through premium events.
+                  Browse and enroll in exciting hackathons and events. Level up your skills!
                 </p>
 
                 {/* Stats */}

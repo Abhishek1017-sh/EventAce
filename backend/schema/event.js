@@ -77,6 +77,35 @@ const eventSchema = new mongoose.Schema({
     min: [0, "Registration fee cannot be negative"]
   },
 
+  // New fields for Problem Statement requirements
+  schedule: [{
+    time: String,
+    title: String,
+    description: String
+  }],
+  
+  venueDetails: {
+    address: String,
+    building: String,
+    room: String,
+    mapEmbedUrl: String,
+    coordinates: {
+      latitude: Number,
+      longitude: Number
+    }
+  },
+  
+  coordinators: [{
+    name: String,
+    role: String,
+    email: String,
+    phone: String,
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User'
+    }
+  }],
+
 }, { timestamps: true });
 
 module.exports = mongoose.models.Event || mongoose.model('Event', eventSchema);

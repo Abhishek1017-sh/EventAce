@@ -3,10 +3,10 @@ import { FaFacebookF, FaTwitter, FaYoutube, FaInstagram } from "react-icons/fa";
 
 function Footer() {
   const socialLinks = [
-    { icon: <FaFacebookF />, href: "https://www.facebook.com/glubs" },
-    { icon: <FaTwitter />, href: "https://www.twitter.com/glubs" },
-    { icon: <FaYoutube />, href: "https://www.youtube.com/glubs" },
-    { icon: <FaInstagram />, href: "https://www.instagram.com/glubs" },
+    { icon: <FaFacebookF />, href: "https://www.facebook.com/eventace" },
+    { icon: <FaTwitter />, href: "https://www.twitter.com/eventace" },
+    { icon: <FaYoutube />, href: "https://www.youtube.com/eventace" },
+    { icon: <FaInstagram />, href: "https://www.instagram.com/eventace" },
   ];
 
   const quickLinks = ["About Us", "Team", "FAQ", "Events", "Resources"];
@@ -19,7 +19,7 @@ function Footer() {
           
           {/* Column 1: About & Socials */}
           <div className="md:col-span-2">
-            <h1 className="text-2xl font-bold text-white mb-4">GLUBS</h1>
+            <h1 className="text-2xl font-bold text-white mb-4">EventAce</h1>
             <p className="mb-6 text-gray-500">
               Your trusted platform for managing and discovering campus events. We empower students and organizers with powerful tools to connect, learn, and grow.
             </p>
@@ -62,7 +62,7 @@ function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-gray-700/50 flex flex-col md:flex-row justify-between text-sm text-gray-600 text-center">
-          <p className="font-mono">© {new Date().getFullYear()} GLUBS. Maintained by the Core Dev Team.</p>
+          <p className="font-mono">© {new Date().getFullYear()} EventAce. Maintained by the Core Dev Team.</p>
           <p className="font-mono mt-2 md:mt-0">Version: 1.0.0 </p>
         </div>
       </div>

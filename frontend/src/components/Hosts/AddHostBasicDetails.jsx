@@ -396,10 +396,10 @@ const EventRegistrationForm = () => {
           </button>
           <div className="text-center mb-8">
             <h1 className={`text-4xl font-bold ${themeClasses.text} mb-2`}>
-              {isEditing ? "Edit Event" : "Create New Event"}
+              {isEditing ? "Edit Event" : "Create New Hackathon/Event"}
             </h1>
             <p className={`${themeClasses.textSecondary} text-lg`}>
-              {isEditing ? "Update your event details" : "Fill in the details to create an amazing event"}
+              {isEditing ? "Update your event details" : "Fill in the details to create an amazing hackathon or event for students"}
             </p>
           </div>
           {/* Progress Steps */}
@@ -1064,7 +1064,7 @@ const EventRegistrationForm = () => {
                   className={`flex items-center gap-2 px-6 py-3 ${themeClasses.successButton} rounded-xl font-medium transition-all hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed`}
                 >
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-                  {isEditing ? "Update Event" : "Create Event"}
+                  {isEditing ? "Update Event" : `Create ${formData.eventType}`}
                 </button>
               )}
             </div>

@@ -7,6 +7,7 @@ import { toast } from "react-toastify"
 import { Users, Calendar, Globe, UserCheck, CheckCircle, X, Trash2, Mail, Clock, Activity, Bell, Settings, Home, Menu, ChevronRight, RefreshCw, AlertCircle, Loader, Search, Download, ChevronLeft, LayoutDashboard, Share2, Eye, MapPin, TrendingUp, Filter, MoreHorizontal, UserPlus, Star, Edit, IndianRupee } from 'lucide-react'
 import { ResponsiveContainer, XAxis, YAxis, Tooltip, CartesianGrid, AreaChart, Area, BarChart, Bar, Cell, PieChart, Pie, Legend } from 'recharts'
 import { CgProfile } from "react-icons/cg"
+import { useNotifications } from "../../Context/NotificationContext"
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000"
 
@@ -16,6 +17,7 @@ const ClubAdminDashboard = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [searchQuery, setSearchQuery] = useState("")
   const navigate = useNavigate()
+  const { unreadCount } = useNotifications()
 
   // Data states
   const [dashboardData, setDashboardData] = useState({
@@ -1258,9 +1260,17 @@ const ClubAdminDashboard = () => {
               />
             </div>
 
-            <button className="p-2.5 rounded-xl bg-gray-50 text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors relative">
+            <button 
+              onClick={() => navigate('/notifications')}
+              className="p-2.5 rounded-xl bg-gray-50 text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors relative"
+              title="Notifications"
+            >
               <Bell className="w-5 h-5" />
-              <span className="absolute top-2 right-2.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+              {unreadCount > 0 && (
+                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center border-2 border-white">
+                  {unreadCount > 9 ? "9+" : unreadCount}
+                </span>
+              )}
             </button>
           </div>
         </header>

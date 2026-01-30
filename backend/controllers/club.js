@@ -139,7 +139,7 @@ module.exports.sendJoinRequest = async (req, res) => {
                 <p><strong>Email:</strong> ${req.user.email}</p>
                 ${message ? `<p><strong>Message:</strong> "${message}"</p>` : ""}
                 <p>Please review this request in your club admin dashboard.</p>
-                <p>Best regards,<br>The Glubs Team</p>
+                <p>Best regards,<br>The EventAce Team</p>
               </div>
             `,
           })

@@ -404,7 +404,7 @@ const TeamRoomPage = () => {
           key: import.meta.env.VITE_RAZORPAY_KEY_ID,
           amount: order.amount,
           currency: order.currency,
-          name: "Glubs Events",
+          name: "EventAce Events",
           description: `Team Registration for ${event.title}`,
           order_id: order.id,
           handler: async (response) => {

@@ -210,7 +210,7 @@ exports.handleJoinRequest = async (req, res) => {
                   <li>Connect with other members</li>
                 </ul>
                 <p>Welcome to the community!</p>
-                <p>Best regards,<br>The Glubs Team</p>
+                <p>Best regards,<br>The EventAce Team</p>
               </div>
             `,
           })
@@ -238,7 +238,7 @@ exports.handleJoinRequest = async (req, res) => {
                 <p>Unfortunately, your membership request has not been approved at this time.</p>
                 ${rejectionReason ? `<p><strong>Reason:</strong> ${rejectionReason}</p>` : ""}
                 <p>You're welcome to apply again in the future or explore other clubs that might be a great fit for you!</p>
-                <p>Best regards,<br>The Glubs Team</p>
+                <p>Best regards,<br>The EventAce Team</p>
               </div>
             `,
           })

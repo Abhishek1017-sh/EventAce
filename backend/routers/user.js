@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const userController = require('../controllers/user');
-const { signup, verifyAccount, resentOTP, login, logout, forgetPassword, resetPassword } = require('../controllers/auth');
+const { signup, verifyAccount, resentOTP, login, logout, forgetPassword, resetPassword, updateRole } = require('../controllers/auth');
 const { isAuthenticated, restrictTo } = require('../middlewares/auth');
 const catchAsync = require('../utils/catchAsync');
 
@@ -24,6 +24,7 @@ router.post('/login',login);
 router.post('/logout', logout);
 router.post('/forget-password', forgetPassword);
 router.post('/reset-password', resetPassword);
+router.patch('/auth/update-role', isAuthenticated, updateRole);
 
 // Get user profile with clubs
 // router.get('/profile', isAuthenticated, userController.getUserProfile);

@@ -1,9 +1,25 @@
-# Glubs
+# EventAce - College Event & Hackathon Information Platform
 
-Glubs is a full-stack, feature-rich platform designed to streamline the management of university clubs and events. It provides a seamless experience for students, club administrators, and platform admins with dedicated tools for event creation, user management, team formation, and in-depth analytics.
+EventAce is a centralized platform designed to solve the problem of scattered event information across college campuses. It provides students with easy access to event schedules, venues, rules, registration deadlines, and coordinator contacts in a clean, organized, and responsive layout.
 
-> Empowering Innovation, Elevating Experiences Seamlessly
+> **Problem Solved**: Students often miss important details about college events such as schedules, venues, rules, and registration deadlines due to scattered information across platforms. EventAce provides a centralized, easy-to-understand digital platform for all event information.
 
+## 🎯 Core Features (Problem Statement Requirements)
+
+### ✅ Centralized Event Information
+- **Event Schedules**: Timeline view with countdown timers for registration deadlines
+- **Venue Information**: Detailed location info with integrated Google Maps
+- **Rules & Guidelines**: Clear presentation of eligibility criteria, event rules, and team requirements
+- **Coordinator Contacts**: Easy-to-find contact cards with email and phone details
+- **Registration Links**: Prominent registration CTAs with status indicators
+
+### 💡 Additional Value-Added Features
+- **Payment Integration**: Razorpay integration for paid hackathons and events
+- **Team Formation**: Create and manage teams for hackathons
+- **QR Code Attendance**: Secure event check-ins
+- **Feedback System**: Post-event feedback collection
+- **Event Analytics**: Insightful metrics for organizers
+- **Multi-Role Support**: Student, Club Admin, and System Admin roles
 
 ## 🚀 Built With
 
@@ -14,35 +30,60 @@ Glubs is a full-stack, feature-rich platform designed to streamline the manageme
   <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js"/>
   <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB"/>
   <img src="https://img.shields.io/badge/Mongoose-880000?style=for-the-badge&logo=mongoose&logoColor=white" alt="Mongoose"/>
-  <img src="https://img.shields.io/badge/EJS-9B479F?style=for-the-badge&logo=ejs&logoColor=white" alt="EJS"/>
+  <img src="https://img.shields.io/badge/Razorpay-02042B?style=for-the-badge&logo=razorpay&logoColor=white" alt="Razorpay"/>
+  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS"/>
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript"/>
-  <img src="https://img.shields.io/badge/PostCSS-DD3A0A?style=for-the-badge&logo=postcss&logoColor=white" alt="PostCSS"/>
-  <img src="https://img.shields.io/badge/ESLint-4B32C3?style=for-the-badge&logo=eslint&logoColor=white" alt="ESLint"/>
-  <img src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white" alt="npm"/>
-  <img src="https://img.shields.io/badge/Axios-5A29E4?style=for-the-badge&logo=axios&logoColor=white" alt="Axios"/>
-  <img src="https://img.shields.io/badge/Chart.js-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white" alt="Chart.js"/>
-  <img src="https://img.shields.io/badge/date--fns-5573F4?style=for-the-badge&logo=date-fns&logoColor=white" alt="date-fns"/>
 </p>
 
-## ✨ Features
+## ✨ Key Features
 
-- 🧑‍🎓 Student, Admin & ClubAdmin Role-Based Authentication
-- 📧 OTP Email Verification
-- 📊 Club Dashboards with Charts & Stats
-- 📅 Event Creation & Registration
-- 🔍 Member Search & Management
-- 📤 Share & Promote Events
-- 💬 Feedback Submission & Analysis
+## ✨ Key Features
 
-## Key Features
+### 📅 Event Management
+- **Comprehensive Event Details**: Title, description, type (Hackathon, Workshop, Seminar, etc.)
+- **Event Schedule Timeline**: Hour-by-hour breakdown with live countdown timer
+- **Venue Information**: 
+  - Detailed address with building and room numbers
+  - Integrated Google Maps with directions
+  - Support for online, offline, and hybrid modes
+- **Registration Management**:
+  - Individual and team-based registration
+  - Registration deadlines with live countdown
+  - Payment integration for paid events (Razorpay)
+  - Registration limit tracking
 
--   **Role-Based Access Control**: Tailored experiences for Students, Club Admins, and Super Admins with secure JWT-based authentication.
--   **Comprehensive Event Management**: Create, update, and manage events with detailed options for visibility, participation type (individual/team), registration windows, and more.
--   **Dynamic Team Formation**: Users can create teams for specific events, send/receive invitations, and manage team members.
--   **Secure QR Code Attendance**: Generate unique QR codes for event participants and verify entries with a built-in QR scanner for organizers.
--   **In-depth Analytics Dashboard**: A powerful admin panel to visualize user registration trends, event type distribution, and manage all platform data including users, clubs, and events.
--   **Interactive Feedback System**: Gather valuable feedback from event attendees with ratings and reviews to improve future events.
--   **Real-time Notifications**: Keep users informed about team invitations and other important updates.
+### 📋 Rules & Information Display
+- **Eligibility Criteria**: Clear presentation of who can participate
+- **Event Rules**: Numbered list of guidelines and regulations
+- **Team Requirements**: Team size limits and formation guidelines
+- **Skills Assessment**: Information on what will be evaluated
+- **Prize Pool**: Highlighted reward information
+
+### 👥 Coordinator & Contact Management
+- **Coordinator Cards**: 
+  - Name, role, and photo
+  - Direct email and phone links
+  - Multiple coordinators support
+- **Event Creator Info**: Clear attribution of who organized the event
+- **Contact Privacy**: Option to hide contact information if needed
+
+### 🎨 User Experience
+- **Responsive Design**: Mobile-first approach, works on all devices
+- **Dark/Light Mode**: Toggle between themes for comfort
+- **Tab Navigation**: Organized sections (Overview, Schedule, Venue, Rules, Coordinators, Feedback)
+- **Event Sharing**: Share events via WhatsApp, email, or social media
+- **Search & Filter**: Find events by type, category, or date
+
+### 🔐 Role-Based Access
+- **Students**: Browse events, register, join teams, provide feedback
+- **Club Admins**: Create and manage events for their clubs
+- **System Admins**: Full platform management and analytics
+
+### 📊 Analytics & Insights
+- **Event Statistics**: Views, registrations, attendance tracking
+- **Feedback Analysis**: Star ratings and written reviews
+- **Registration Trends**: Visual charts for organizers
+- **Attendance Verification**: QR code-based check-in system
 
 ## Tech Stack
 

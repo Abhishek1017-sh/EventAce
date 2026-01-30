@@ -47,6 +47,7 @@ import GrowthAnalysis from "./Features/Explore_Features/GrowthAnalysis";
 import UserDemographics from "./Features/Explore_Features/UserDemographics";
 import RoleSelectionDialog from "./AuthCard/RoleSelectionDialog";
 import ClubAdminDashboard from "./DashBoard/ClubAdminDashboard";
+import StudentDashboard from "./DashBoard/StudentDashboard";
 
 import MyJoinRequests from "./Clubs/MyJoinRequests"
 
@@ -86,7 +87,7 @@ export default function Router() {
       </Route>
 
       <Route element={<ProtectedRoute allowedRoles={["admin", "student"]} />}>
-
+        <Route path="/student/dashboard" element={<StudentDashboard />} />
       </Route>
 
       <Route

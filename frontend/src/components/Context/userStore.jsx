@@ -52,8 +52,18 @@ export const AuthProvider = ({ children }) => {
     window.dispatchEvent(new Event("authUpdate"));
   };
 
+  // Role checking helpers
+  const isStudent = () => user?.role === "student";
+  const isClubAdmin = () => user?.role === "club-admin" || user?.role === "pending-club-admin";
+  const isAdmin = () => user?.role === "admin";
+  const hasRole = (roles) => {
+    if (!user?.role) return false;
+    if (Array.isArray(roles)) return roles.includes(user.role);
+    return user.role === roles;
+  };
+
   return (
-    <AuthContext.Provider value={{ user, token, setAuth, updateUser, logout }}>
+    <AuthContext.Provider value={{ user, token, setAuth, updateUser, logout, isStudent, isClubAdmin, isAdmin, hasRole }}>
       {children}
     </AuthContext.Provider>
   );

@@ -7,7 +7,7 @@ const sendEmail = async (options) => {
 
     // Send email using Resend API
     const { data, error } = await resend.emails.send({
-      from: "GLUBS Team 👨‍💻 <onboarding@medhya.life>",
+      from: "EventAce Team 👨‍💻 <onboarding@medhya.life>",
       to: [options.email],
       subject: options.subject,
       html: options.html,

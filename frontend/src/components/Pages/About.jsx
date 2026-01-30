@@ -43,10 +43,10 @@ const About = () => {
       <section className="relative min-h-[100vh] flex flex-col items-center justify-center text-center px-4 pt-24 pb-12" style={themeStyles.section}>
         <h1 className="text-4xl md:text-6xl font-extrabold mb-4 leading-tight text-center" style={{ color: theme === 'dark' ? '#fff' : '#1e293b' }}>
           Revolutionizing Campus Engagement <br />with
-          <span className={theme === 'dark' ? 'text-indigo-300' : 'text-indigo-700'}> GLUBS</span>
+          <span className={theme === 'dark' ? 'text-indigo-300' : 'text-indigo-700'}> EventAce</span>
         </h1>
         <p className="text-base md:text-lg mb-8 max-w-2xl" style={themeStyles.textSecondary}>
-          GLUBS is the premier platform for streamlined event and club management, connecting students with diverse opportunities and empowering organizations.
+          EventAce is the premier platform for streamlined event and club management, connecting students with diverse opportunities and empowering organizations.
         </p>
         <div className="flex gap-4 flex-wrap justify-center">
           <Link to="/events" className={theme === 'dark' ? 'bg-white text-indigo-700 font-semibold rounded-full px-6 py-3 hover:bg-indigo-700 hover:text-white transition-all duration-300 shadow hover:scale-105' : 'bg-indigo-700 text-white font-semibold rounded-full px-6 py-3 hover:bg-white hover:text-indigo-700 transition-all duration-300 shadow hover:scale-105'}>Explore Events</Link>
@@ -56,7 +56,7 @@ const About = () => {
 
       {/* Benefits Section */}
       <section className="w-full py-20 flex flex-col items-center" style={themeStyles.section}>
-        <h2 className="text-4xl md:text-6xl font-bold mb-12 text-center" style={{ color: theme === 'dark' ? '#fff' : '#1e293b' }}>Why Join GLUBS?</h2>
+        <h2 className="text-4xl md:text-6xl font-bold mb-12 text-center" style={{ color: theme === 'dark' ? '#fff' : '#1e293b' }}>Why Join EventAce?</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 justify-items-center">
           {[
             { icon: '🤝', title: 'Expanded Network', desc: 'Connect with peers, faculty, and industry professionals.' },
@@ -92,30 +92,6 @@ const About = () => {
               <p className="text-base" style={themeStyles.textSecondary}>{feature.desc}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* Team Section */}
-      <section className="w-full py-20" style={themeStyles.section}>
-        <div className="max-w-6xl mx-auto text-center">
-          <h2 className="text-4xl md:text-6xl font-bold mb-12" style={{ color: theme === 'dark' ? '#fff' : '#1e293b' }}>Meet the Team</h2>
-          <div className="flex gap-6 flex-wrap justify-center">
-            {[
-              { name: "Mohan Gupta", role: "Lead Backend Architect", description: "Manages stringent data security protocols, optimizes large-scale dataset handling, and ensures data integrity." },
-              { name: "Kushagra Saraf", role: "Platform Engineering Lead", description: "Spearheads backend infrastructure, guaranteeing API reliability and scalable solutions." },
-              { name: "Amit Rana", role: "Principal UI/UX Strategist", description: "Orchestrates intuitive user experiences with a focus on accessibility and design." },
-              { name: "Piyush Pratap", role: "Senior Frontend Engineer", description: "Develops advanced UI functionalities and ensures responsiveness across devices." },
-              { name: "Manoj Sharma", role: "Head of Community Engagement", description: "Cultivates user community interaction and ensures continuous platform enhancement." },
-              { name: "Milan Choudhary", role: "Event & Growth Strategist", description: "Designs event campaigns and provides strategic guidance for optimizing participation." },
-            ].map((member, idx) => (
-              <div key={idx} className="rounded-2xl p-8 flex flex-col items-center w-64 shadow-lg hover:scale-105 transition" style={themeStyles.card}>
-                <img src={img1} alt={member.name} className="w-20 h-20 rounded-full border-2 mb-4" style={{ borderColor: theme === 'dark' ? '#6366f1' : '#4f46e5' }} />
-                <h3 className="font-semibold text-lg mb-1" style={{ color: theme === 'dark' ? '#fff' : '#1e293b' }}>{member.name}</h3>
-                <p className={theme === 'dark' ? 'font-medium mb-2 text-sm text-indigo-300' : 'font-medium mb-2 text-sm text-indigo-700'}>{member.role}</p>
-                <p className="text-xs text-center" style={themeStyles.textSecondary}>{member.description}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

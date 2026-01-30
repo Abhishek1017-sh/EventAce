@@ -149,7 +149,7 @@ const Notifications = () => {
 
   const deleteNotification = async (id) => {
     try {
-      await axios.delete(`${API_BASE_URL}/notifications/${id}`, { withCredentials: true })
+      await axios.delete(`${API_BASE_URL}/api/notifications/${id}`, { withCredentials: true })
       refreshNotifications() // We don't have a local delete in context yet, but refresh is fine
       showSuccess("Notification deleted")
     } catch (err) {
